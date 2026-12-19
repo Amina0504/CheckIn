@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guest Profile — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/tables.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1 id="guest-name-title">Guest Profile</h1>
+          <p class="text-sm text-muted" id="guest-sub"></p>
+        </div>
+        <a href="index.html" class="btn btn-secondary">Back to directory</a>
+      </div>
+      <div id="guest-profile-card" class="card" style="margin-bottom:20px;"></div>
+      <div class="card">
+        <h2 style="margin-bottom:14px;">Reservation History</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead>
+            <tbody id="guest-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/guests.js"></script>
+</body>
+</html>

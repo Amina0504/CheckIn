@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/tables.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div><h1>Operational Reports</h1><p class="text-sm text-muted">Calculated charges, occupancy, and CSV export.</p></div>
+        <button type="button" id="export-csv-btn" class="btn btn-primary">Export CSV</button>
+      </div>
+      <div class="kpi-grid" id="reports-kpi"></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Reservation</th><th>Guest</th><th>Room</th><th>Meal Charges</th><th>Service Charges</th><th>Total Charges</th><th>Payment</th></tr></thead>
+          <tbody id="reports-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Checkin HMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/reset.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/forms.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <a href="landing.html" style="display:flex;align-items:center;gap:12px;">
+        <span class="logo-badge"><img src="assets/images/logo.png" alt="Checkin Logo" style="height:32px;width:auto;" /></span>
+        <div>
+          <h1 style="font-size:1.35rem;">Checkin HMS</h1>
+          <p class="text-xs text-muted">Every stay, seamlessly managed.</p>
+        </div>
+      </a>
+      <button type="button" id="auth-theme-btn" class="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <div id="login-error" class="alert-banner error" role="alert"></div>
+
+    <form id="login-form" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="form-group">
+        <label class="form-label" for="username">Username or Email</label>
+        <input class="form-control" id="username" name="username" type="text" value="manager" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" value="checkin123" required />
+      </div>
+      <button type="submit" id="login-submit" class="btn btn-primary" style="width:100%;">Sign in to Checkin</button>
+    </form>
+
+    <p class="text-sm text-muted" style="text-align:center;margin-top:18px;">
+      New staff member? <a href="signup.html" style="color:var(--accent-primary);font-weight:600;">Create an account</a>
+    </p>
+  </main>
+  <script type="module">
+    import { apiRequest } from "./assets/js/api.js";
+    import { setSessionUser } from "./assets/js/auth.js";
+    import { getTheme, toggleTheme } from "./assets/js/theme.js";
+
+    const themeBtn = document.getElementById("auth-theme-btn");
+    themeBtn.textContent = getTheme() === "dark" ? "☀️" : "🌙";
+    themeBtn.addEventListener("click", () => {
+      themeBtn.textContent = toggleTheme() === "dark" ? "☀️" : "🌙";
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("login-error");
+      const btn = document.getElementById("login-submit");
+      errEl.classList.remove("show");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        const res = await apiRequest("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            username: document.getElementById("username").value.trim(),
+            password: document.getElementById("password").value
+          })
+        });
+        setSessionUser(res.user);
+        window.location.href = "index.html";
+      } catch (err) {
+        errEl.textContent = err.message || "Invalid credentials.";
+        errEl.classList.add("show");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign in to Checkin";
+      }
+    });
+  </script>
+</body>
+</html>

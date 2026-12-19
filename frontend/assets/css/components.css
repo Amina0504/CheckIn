@@ -1,0 +1,274 @@
+.card {
+  background: var(--paper-0);
+  border: 1px solid var(--sand-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--paper-0);
+  border: 1px solid var(--sand-200);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--muted-600);
+  font-weight: 500;
+}
+
+.kpi-value {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin-top: 6px;
+  color: var(--ink-950);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  min-height: 40px;
+}
+
+.btn-primary {
+  background: var(--forest-700);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--forest-800); }
+
+.btn-secondary {
+  background: var(--paper-0);
+  border: 1px solid var(--sand-200);
+  color: var(--ink-950);
+}
+.btn-secondary:hover { background: var(--ivory-50); }
+
+.btn-danger {
+  background: var(--red-600);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  min-height: 32px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-success { background: var(--success-100); color: var(--success-700); }
+.badge-warning { background: var(--amber-100); color: var(--amber-600); }
+.badge-danger  { background: var(--red-100); color: var(--red-600); }
+.badge-info    { background: var(--blue-100); color: var(--blue-600); }
+.badge-neutral { background: var(--sage-100); color: var(--ink-800); }
+
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--ink-950);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  font-size: 0.875rem;
+  min-width: 240px;
+  max-width: 360px;
+}
+.toast-success { border-left: 4px solid var(--success-700); }
+.toast-error { border-left: 4px solid var(--red-600); }
+.toast-warning { border-left: 4px solid var(--amber-600); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 37, 34, 0.5);
+  display: none;
+  place-items: center;
+  padding: 16px;
+  z-index: 90;
+}
+.modal-backdrop.open { display: grid; }
+
+.modal {
+  background: var(--paper-0);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted-600);
+}
+
+/* ReactBits-inspired Spotlight Card */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.spotlight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* DaisyUI-inspired Stat Delta */
+.kpi-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.kpi-delta.up { color: var(--success-700); }
+.kpi-delta.warn { color: var(--amber-600); }
+
+/* Inline Error Banner */
+.alert-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: none;
+  margin-bottom: 16px;
+}
+.alert-banner.show { display: block; }
+.alert-banner.error {
+  background: var(--red-100);
+  color: var(--red-600);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+.alert-banner.success {
+  background: var(--success-100);
+  color: var(--success-700);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+/* High-contrast Dark Mode fixes for buttons, inputs, and placeholders */
+[data-theme="dark"] .btn-primary {
+  background: var(--accent-lime);
+  color: #072F1F;
+}
+[data-theme="dark"] .btn-primary:hover {
+  background: #C8F73B;
+}
+[data-theme="dark"] .nav-link.active {
+  background: var(--accent-lime);
+  color: #072F1F;
+  font-weight: 700;
+}
+[data-theme="dark"] .brand-mark {
+  background: var(--accent-lime);
+  color: #072F1F;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #9BB0A4;
+}
+[data-theme="dark"] select option {
+  background: #0D3A28;
+  color: #F4F6F5;
+}
+
+[data-theme="dark"] .badge-neutral {
+  background: rgba(180, 241, 5, 0.16);
+  color: #B4F105;
+}
+[data-theme="dark"] .badge-info {
+  background: rgba(180, 241, 5, 0.16);
+  color: #B4F105;
+}
+[data-theme="dark"] .badge-success {
+  background: rgba(180, 241, 5, 0.2);
+  color: #B4F105;
+}
+
+/* Light background container for logo on dark/green surfaces */
+.logo-badge {
+  background: #F4F6F5;
+  padding: 5px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+
+/* Card & Component Animations */
+.card, .kpi-card, .room-card {
+  animation: cardFadeIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.kpi-card:hover, .room-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--accent-primary);
+}
+.toast {
+  animation: toastSlideIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.modal {
+  animation: modalPop 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}

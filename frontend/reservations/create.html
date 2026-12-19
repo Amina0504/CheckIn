@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Reservation — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/forms.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Create reservation</h1>
+          <p class="text-sm text-muted">Interval overlap detection ensures zero double-bookings.</p>
+        </div>
+        <a href="index.html" class="btn btn-secondary">Back to list</a>
+      </div>
+
+      <form id="create-res-form" class="card" style="max-width:760px;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="res-guest">Guest *</label>
+            <select id="res-guest" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="res-guests-count">Number of Guests *</label>
+            <input id="res-guests-count" type="number" min="1" value="1" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="res-checkin">Check-in Date *</label>
+            <input id="res-checkin" type="date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="res-checkout">Check-out Date *</label>
+            <input id="res-checkout" type="date" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:16px;">
+          <label class="form-label" for="res-room">Available Room *</label>
+          <select id="res-room" class="form-control" required></select>
+          <span class="text-xs text-muted" id="res-estimate">Select dates and room to see estimated room charge.</span>
+        </div>
+
+        <div id="create-res-error" class="form-error" style="margin-top:10px;"></div>
+        <div style="margin-top:20px;display:flex;gap:12px;">
+          <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+          <a href="index.html" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/reservations.js"></script>
+</body>
+</html>

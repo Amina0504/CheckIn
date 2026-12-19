@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/forms.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Rooms</h1>
+          <p class="text-sm text-muted">Live room inventory and status management.</p>
+        </div>
+        <a href="types.html" class="btn btn-secondary">Room Types</a>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="room-search" class="form-control" placeholder="Search room number..." />
+        <select id="room-status-filter" class="form-control">
+          <option value="">All statuses</option>
+          <option value="Available">Available</option>
+          <option value="Occupied">Occupied</option>
+          <option value="Maintenance">Maintenance</option>
+        </select>
+      </div>
+
+      <div class="room-grid" id="rooms-grid"></div>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/rooms.js"></script>
+</body>
+</html>

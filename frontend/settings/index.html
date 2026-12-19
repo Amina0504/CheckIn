@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div><h1>Settings</h1><p class="text-sm text-muted">Local demo data & session controls.</p></div>
+      </div>
+      <div class="card" style="max-width:560px;display:flex;flex-direction:column;gap:16px;">
+        <div>
+          <h3>Reset Demo Database</h3>
+          <p class="text-sm text-muted">Restore the local HMS store to its initial seed data.</p>
+        </div>
+        <div>
+          <button type="button" id="reset-demo-btn" class="btn btn-danger">Reset Local Demo Data</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { initShell } from "../assets/js/layout.js";
+    import { showToast } from "../assets/js/components.js";
+
+    initShell({ activeNav: "settings", title: "Settings", breadcrumb: "Finance & Team / Settings" });
+    document.getElementById("reset-demo-btn").addEventListener("click", () => {
+      localStorage.removeItem("checkin_hms_store_v1");
+      showToast("Demo data reset. Reloading...", "warning");
+      setTimeout(() => window.location.reload(), 800);
+    });
+  </script>
+</body>
+</html>

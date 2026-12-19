@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/tables.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div><h1>Billing & Payments</h1><p class="text-sm text-muted">Calculated room, meal, and service charges.</p></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Bill ID</th><th>Reservation</th><th>Guest</th><th>Calculated Total</th><th>Status</th><th>Method</th><th>Actions</th></tr></thead>
+          <tbody id="billing-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/billing.js"></script>
+</body>
+</html>

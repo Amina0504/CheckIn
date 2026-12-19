@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservations — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/forms.css" />
+  <link rel="stylesheet" href="../assets/css/tables.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Reservations</h1>
+          <p class="text-sm text-muted">Manage bookings, availability, and stay lifecycle.</p>
+        </div>
+        <a href="create.html" class="btn btn-primary">+ Create reservation</a>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="res-search" class="form-control" placeholder="Search guest or room..." />
+        <select id="res-status-filter" class="form-control">
+          <option value="">All statuses</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Pending">Pending</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <select id="res-sort" class="form-control">
+          <option value="newest">Sort: Newest</option>
+          <option value="checkin">Sort: Check-in Date</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reservations-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/reservations.js"></script>
+</body>
+</html>

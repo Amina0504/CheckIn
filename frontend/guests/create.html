@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Guest — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/forms.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1>Add Guest</h1>
+          <p class="text-sm text-muted">Register a new guest profile.</p>
+        </div>
+        <a href="index.html" class="btn btn-secondary">Back to directory</a>
+      </div>
+      <form id="create-guest-form" class="card" style="max-width:760px;">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label" for="g-first">First Name *</label><input id="g-first" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="g-last">Last Name *</label><input id="g-last" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="g-cnic">CNIC *</label><input id="g-cnic" class="form-control" placeholder="35202-1234567-1" required /></div>
+          <div class="form-group"><label class="form-label" for="g-dob">Date of Birth *</label><input id="g-dob" type="date" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="g-gender">Gender *</label><select id="g-gender" class="form-control"><option value="Female">Female</option><option value="Male">Male</option></select></div>
+          <div class="form-group"><label class="form-label" for="g-nat">Nationality *</label><input id="g-nat" class="form-control" value="Pakistani" required /></div>
+          <div class="form-group"><label class="form-label" for="g-email">Email *</label><input id="g-email" type="email" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="g-phone">Phone *</label><input id="g-phone" class="form-control" required /></div>
+        </div>
+        <div class="form-group" style="margin-top:16px;"><label class="form-label" for="g-addr">Address</label><input id="g-addr" class="form-control" /></div>
+        <div id="guest-form-error" class="form-error" style="margin-top:10px;"></div>
+        <div style="margin-top:20px;display:flex;gap:12px;">
+          <button type="submit" class="btn btn-primary">Save Guest</button>
+          <a href="index.html" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/guests.js"></script>
+</body>
+</html>

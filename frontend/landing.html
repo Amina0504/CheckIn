@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkin HMS — Every Stay, Seamlessly Managed</title>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/reset.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div class="logo-badge" style="padding:10px;border-radius:16px;">
+      <img src="assets/images/logo.png" alt="Checkin Logo" class="splash-logo" />
+    </div>
+    <div style="font-family:var(--font-heading);font-weight:900;font-size:1.35rem;letter-spacing:-0.02em;">Checkin HMS</div>
+    <div class="text-xs" style="color:#B4F105;">Every stay, seamlessly managed.</div>
+  </div>
+
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="landing.html" style="display:flex;align-items:center;gap:10px;">
+        <span class="logo-badge"><img src="assets/images/logo.png" alt="Checkin Logo" style="height:30px;width:auto;" /></span>
+        <span style="font-family:var(--font-heading);font-weight:900;font-size:1.15rem;">Checkin HMS</span>
+      </a>
+      <nav class="landing-links" aria-label="Landing Navigation">
+        <a href="#features">Features</a>
+        <a href="#modules">Modules</a>
+        <a href="#analytics">Get Started</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" id="landing-theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">🌙 Dark</button>
+        <a href="login.html" class="btn btn-secondary btn-sm">Log In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero fade-up">
+      <div>
+        <span class="badge orange-pill" style="margin-bottom:14px;">
+          <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
+          Hospitality Operations Platform
+        </span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin-bottom:16px;">
+          Every stay, <span style="color:#D06012;">seamlessly</span> managed.
+        </h1>
+        <p class="text-muted" style="font-size:1.05rem;margin-bottom:28px;max-width:540px;">
+          Checkin HMS unifies reservations, room inventory, dining, hotel services, billing, and staff hierarchy—powered by SQL Server and real-time DSA scheduling.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="signup.html" class="btn btn-primary">
+            <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
+            Get Started — Sign Up
+          </a>
+          <a href="login.html" class="btn btn-secondary">
+            <i data-lucide="log-in" style="width:16px;height:16px;"></i>
+            Staff Sign In
+          </a>
+        </div>
+      </div>
+
+      <div class="card spotlight-card" style="padding:24px;border-top:3px solid #D06012;">
+        <div class="card-header">
+          <div>
+            <div class="text-xs text-muted">LIVE OPERATIONS PREVIEW</div>
+            <h3>Today's Hotel Snapshot</h3>
+          </div>
+          <span class="badge badge-success">94% Uptime</span>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:12px;">
+          <div class="kpi-card"><div class="kpi-label">Occupancy</div><div class="kpi-value tabular">82%</div><div class="kpi-delta up">↑ 6.4% this week</div></div>
+          <div class="kpi-card"><div class="kpi-label">Avg Rating</div><div class="kpi-value tabular" style="color:#D06012;">4.8★</div><div class="kpi-delta up">Verified stays</div></div>
+        </div>
+        <p class="text-xs text-muted">Zero double-bookings with Interval-Tree overlap detection &amp; transactional SQL Server locking.</p>
+      </div>
+    </section>
+
+    <section id="features" class="landing-section">
+      <h2>Engineered with Data Structures &amp; SQL</h2>
+      <p class="text-sm text-muted">Built for speed, accuracy, and zero-conflict hotel operations.</p>
+      <div class="features-grid">
+        <article class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="calendar-check"></i></div>
+          <h3>Interval Overlap Detection</h3>
+          <p class="text-sm text-muted" style="margin-top:8px;">Prevents double-bookings in O(R + B) time across date ranges, backed by SQL Server transactions.</p>
+        </article>
+        <article class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="search"></i></div>
+          <h3>Prefix Trie Search</h3>
+          <p class="text-sm text-muted" style="margin-top:8px;">Instant O(L) prefix autocomplete for guests and rooms right from the global topbar.</p>
+        </article>
+        <article class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="bell-ring"></i></div>
+          <h3>Min-Heap Priority Queue</h3>
+          <p class="text-sm text-muted" style="margin-top:8px;">Automatically surfaces overdue bills, pending check-ins, and maintenance rooms by urgency.</p>
+        </article>
+        <article class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="git-branch"></i></div>
+          <h3>Graph Cycle Detection</h3>
+          <p class="text-sm text-muted" style="margin-top:8px;">DFS-based validation prevents circular supervisor hierarchies in staff management.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="modules" class="landing-section">
+      <h2>Explore HMS Modules</h2>
+      <p class="text-sm text-muted">Sign in to access any operational module.</p>
+      <div class="features-grid">
+        <a href="login.html" class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="bed-double"></i></div>
+          <h3>Reservations &amp; Rooms</h3>
+          <p class="text-sm text-muted" style="margin-top:6px;">Manage bookings, room types, and live availability.</p>
+        </a>
+        <a href="login.html" class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="users"></i></div>
+          <h3>Guest Directory</h3>
+          <p class="text-sm text-muted" style="margin-top:6px;">Masked CNIC profiles, contacts, and stay history.</p>
+        </a>
+        <a href="login.html" class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="utensils"></i></div>
+          <h3>Dining &amp; Services</h3>
+          <p class="text-sm text-muted" style="margin-top:6px;">Track meal orders, spa, laundry, and transfers.</p>
+        </a>
+        <a href="login.html" class="card spotlight-card">
+          <div class="icon-box"><i data-lucide="receipt"></i></div>
+          <h3>Billing &amp; Reports</h3>
+          <p class="text-sm text-muted" style="margin-top:6px;">Automated invoices, payment status, and CSV export.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="analytics" class="landing-section">
+      <div class="card" style="padding:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;border-left:4px solid #D06012;">
+        <div>
+          <h2>Ready to streamline your front desk?</h2>
+          <p class="text-sm text-muted" style="margin-top:6px;">Sign up as a receptionist, manager, or admin—or sign in with your staff account.</p>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <a href="signup.html" class="btn btn-primary">Create Staff Account</a>
+          <a href="login.html" class="btn btn-secondary">Sign In</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="logo-badge" style="padding:3px;border-radius:6px;"><img src="assets/images/logo.png" alt="Checkin Logo" style="height:22px;width:auto;" /></span>
+        <span class="text-sm text-muted">© 2026 Checkin HMS. Built with HTML5, CSS3, ES6+ &amp; SQL Server.</span>
+      </div>
+      <div style="display:flex;gap:16px;" class="text-sm">
+        <a href="login.html">Sign In</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="login.html">Dashboard (Sign In Required)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { getTheme, toggleTheme } from "./assets/js/theme.js";
+    const btn = document.getElementById("landing-theme-toggle");
+    const syncLabel = (t) => { btn.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark"; };
+    syncLabel(getTheme());
+    btn.addEventListener("click", () => syncLabel(toggleTheme()));
+
+    window.addEventListener("load", () => {
+      if (window.lucide) window.lucide.createIcons();
+      setTimeout(() => {
+        document.getElementById("splash-screen")?.classList.add("hidden");
+      }, 650);
+    });
+  </script>
+</body>
+</html>

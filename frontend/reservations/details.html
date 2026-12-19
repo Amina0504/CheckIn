@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservation Details — Checkin HMS</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1 id="res-detail-title">Reservation Details</h1>
+          <p class="text-sm text-muted" id="res-detail-sub"></p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <a href="index.html" class="btn btn-secondary">Back</a>
+          <a id="res-bill-link" href="#" class="btn btn-primary">View Bill</a>
+        </div>
+      </div>
+      <div id="res-detail-content" class="card"></div>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/reservations.js"></script>
+</body>
+</html>
